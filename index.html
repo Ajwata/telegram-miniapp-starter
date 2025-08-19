@@ -3,32 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mini App Starter</title>
+  <title>Mini App v2</title>
   <link rel="stylesheet" href="./styles.css" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
   <div id="app">
     <header>
-      <h1>Привет 👋 Это тестовый Telegram Mini App</h1>
-      <p class="subtitle">Готов для подключения к @BotFather через /setdomain и /setmenu</p>
+      <h1>Лина — Mini App v2</h1>
+      <p class="subtitle">Авторизация через initData, рефералка и «энергия»</p>
     </header>
 
-    <section class="card">
-      <h2>Данные Telegram</h2>
-      <pre id="userBox">Загрузка...</pre>
-      <button id="btnHaptic">Вибро-отклик</button>
-      <button id="btnTheme">Переключить тему</button>
-    </section>
+    <section class="grid">
+      <div class="card">
+        <h2>Профиль</h2>
+        <pre id="userBox">Загрузка...</pre>
+        <div class="row">
+          <button id="btnHaptic">Вибро-отклик</button>
+          <button id="btnTheme">Тема</button>
+        </div>
+      </div>
 
-    <section class="card">
-      <h2>Проверка клиента</h2>
-      <p>Нажмите «Открыть» в вашем боте — мини-апп откроется внутри Telegram.</p>
-      <ol>
-        <li>В @BotFather: <code>/setdomain</code> → выберите бота → укажите домен этой страницы.</li>
-        <li>В @BotFather: <code>/setmenu</code> → Add Web App → Title «Открыть» → URL этой страницы.</li>
-      </ol>
-      <p class="muted">initData подпись проверяется на сервере. В этом демо мы просто отображаем initDataUnsafe.</p>
+      <div class="card">
+        <h2>Рефералка</h2>
+        <p id="invitedBy">Кто пригласил: <b>неизвестно</b></p>
+        <button id="btnGetLink">Моя ссылка</button>
+        <p class="muted small">Если друг открыл бота по deep-link <code>?start=ref_ТВОЙ_ID</code>, тут отобразится, кто тебя пригласил.</p>
+      </div>
+
+      <div class="card">
+        <h2>Энергия</h2>
+        <p>Текущий баланс: <b id="energyVal">0</b></p>
+        <div class="row">
+          <button id="btnUse">-1 (использовать)</button>
+          <button id="btnRestore">+1 (восстановить)</button>
+        </div>
+        <hr/>
+        <h3>Магазин</h3>
+        <p class="muted small">При нажатии будет вызван Telegram Stars (после подключения). Сейчас — демонстрация.</p>
+        <div class="row">
+          <button id="btnBuy99">Купить 99 Stars</button>
+          <button id="btnBuy299">Купить 299 Stars</button>
+        </div>
+      </div>
     </section>
 
     <footer>
