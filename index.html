@@ -2,54 +2,113 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mini App v2</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lina — AI Girlfriend (Mini App v3)</title>
   <link rel="stylesheet" href="./styles.css" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
   <div id="app">
-    <header>
-      <h1>Лина — Mini App v2</h1>
-      <p class="subtitle">Авторизация через initData, рефералка и «энергия»</p>
+    <header class="appbar">
+      <div class="title">Lina — AI Girlfriend</div>
+      <div class="right">
+        <button id="btnWallet" class="pill">Wallet</button>
+      </div>
     </header>
 
-    <section class="grid">
+    <!-- Screens -->
+    <main id="screenGirls" class="screen">
+      <h1>Girls</h1>
+      <p class="muted">Выбери персонажа. В любой момент можно сменить в «Bag».</p>
+      <div id="girlsGrid" class="grid"></div>
       <div class="card">
-        <h2>Профиль</h2>
-        <pre id="userBox">Загрузка...</pre>
-        <div class="row">
-          <button id="btnHaptic">Вибро-отклик</button>
-          <button id="btnTheme">Тема</button>
+        <h3 id="girlName">—</h3>
+        <p id="girlDesc" class="muted">Описание персонажа…</p>
+        <button id="btnSelectGirl" class="primary">Let's go</button>
+      </div>
+    </main>
+
+    <main id="screenHome" class="screen hidden">
+      <div class="hero">
+        <div class="stats">
+          <div class="stat"><span>⚡</span><div class="bar"><div id="barEnergy"></div></div></div>
+          <div class="stat"><span>💗</span><div class="bar"><div id="barAffection"></div></div></div>
+        </div>
+        <div class="topup"><button id="btnTopUp" class="pill">Top Up</button></div>
+      </div>
+      <div class="actions-vert">
+        <button class="icon-btn" id="btnTasks">📋</button>
+        <button class="icon-btn" id="btnGifts">🎁</button>
+        <button class="icon-btn" id="btnTrophy">🏆</button>
+        <button class="icon-btn" id="btnSpice">🌶️</button>
+        <button class="icon-btn" id="btnHeart">💛</button>
+      </div>
+      <div class="overlay-card">
+        <h2 id="stageTitle">Friend zone</h2>
+        <p id="stageHint" class="muted small">Заработай очки и подними отношения.</p>
+      </div>
+    </main>
+
+    <main id="screenStore" class="screen hidden">
+      <h1>Store</h1>
+      <div class="shop-grid">
+        <div class="shop-item card">
+          <h3>99 Stars</h3>
+          <p class="muted">Малый пакет</p>
+          <button data-amount="99" class="buy primary">Buy</button>
+        </div>
+        <div class="shop-item card">
+          <h3>299 Stars</h3>
+          <p class="muted">Средний пакет</p>
+          <button data-amount="299" class="buy primary">Buy</button>
+        </div>
+        <div class="shop-item card">
+          <h3>699 Stars</h3>
+          <p class="muted">Большой пакет</p>
+          <button data-amount="699" class="buy primary">Buy</button>
         </div>
       </div>
+      <p class="muted small">После подключения Telegram Stars откроется платеж через <code>WebApp.openInvoice</code>.</p>
+    </main>
 
-      <div class="card">
-        <h2>Рефералка</h2>
-        <p id="invitedBy">Кто пригласил: <b>неизвестно</b></p>
-        <button id="btnGetLink">Моя ссылка</button>
-        <p class="muted small">Если друг открыл бота по deep-link <code>?start=ref_ТВОЙ_ID</code>, тут отобразится, кто тебя пригласил.</p>
+    <main id="screenGifts" class="screen hidden">
+      <h1>Gifts</h1>
+      <div id="giftsGrid" class="grid"></div>
+    </main>
+
+    <main id="screenChat" class="screen hidden">
+      <h1>Chat</h1>
+      <div id="chatBox" class="chat-box"></div>
+      <div class="chat-input">
+        <input id="chatInput" placeholder="Напиши что-нибудь..." />
+        <button id="chatSend" class="primary">Отправить</button>
       </div>
+    </main>
 
-      <div class="card">
-        <h2>Энергия</h2>
-        <p>Текущий баланс: <b id="energyVal">0</b></p>
-        <div class="row">
-          <button id="btnUse">-1 (использовать)</button>
-          <button id="btnRestore">+1 (восстановить)</button>
-        </div>
-        <hr/>
-        <h3>Магазин</h3>
-        <p class="muted small">При нажатии будет вызван Telegram Stars (после подключения). Сейчас — демонстрация.</p>
-        <div class="row">
-          <button id="btnBuy99">Купить 99 Stars</button>
-          <button id="btnBuy299">Купить 299 Stars</button>
-        </div>
-      </div>
-    </section>
+    <main id="screenTasks" class="screen hidden">
+      <h1>Tasks</h1>
+      <ul id="tasksList" class="tasks"></ul>
+    </main>
 
-    <footer>
-      <a href="./privacy.html" target="_blank">Privacy</a> ·
+    <main id="screenBag" class="screen hidden">
+      <h1>Bag</h1>
+      <div class="grid" id="bagGirls"></div>
+    </main>
+
+    <!-- bottom nav -->
+    <nav class="nav">
+      <button data-tab="screenStore">🏬<span>Store</span></button>
+      <button data-tab="screenGifts">🎁<span>Gifts</span></button>
+      <button data-tab="screenHome" class="active">💗<span>Home</span></button>
+      <button data-tab="screenTasks">📋<span>Tasks</span></button>
+      <button data-tab="screenBag">👜<span>Bag</span></button>
+    </nav>
+
+    <footer class="footer">
+      <span id="refInfo" class="muted small">ref: —</span>
+      <span>·</span>
+      <a href="./privacy.html" target="_blank">Privacy</a>
+      <span>·</span>
       <a href="./terms.html" target="_blank">Terms</a>
     </footer>
   </div>
