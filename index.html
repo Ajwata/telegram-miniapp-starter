@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini App Starter</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Привет 👋 Это тестовый Telegram Mini App</h1>
+      <p class="subtitle">Готов для подключения к @BotFather через /setdomain и /setmenu</p>
+    </header>
+
+    <section class="card">
+      <h2>Данные Telegram</h2>
+      <pre id="userBox">Загрузка...</pre>
+      <button id="btnHaptic">Вибро-отклик</button>
+      <button id="btnTheme">Переключить тему</button>
+    </section>
+
+    <section class="card">
+      <h2>Проверка клиента</h2>
+      <p>Нажмите «Открыть» в вашем боте — мини-апп откроется внутри Telegram.</p>
+      <ol>
+        <li>В @BotFather: <code>/setdomain</code> → выберите бота → укажите домен этой страницы.</li>
+        <li>В @BotFather: <code>/setmenu</code> → Add Web App → Title «Открыть» → URL этой страницы.</li>
+      </ol>
+      <p class="muted">initData подпись проверяется на сервере. В этом демо мы просто отображаем initDataUnsafe.</p>
+    </section>
+
+    <footer>
+      <a href="./privacy.html" target="_blank">Privacy</a> ·
+      <a href="./terms.html" target="_blank">Terms</a>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
